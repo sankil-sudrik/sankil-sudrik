@@ -797,30 +797,37 @@ function generateReadme() {
   ];
 
   let readme = '# ' + config.shortName + '\n\n';
+  let inHalfRow = false;
 
-  cards.forEach((card, i) => {
+  cards.forEach((card) => {
     const lightPath = `profile/cards/${card.name}-light.svg`;
     const darkPath = `profile/cards/${card.name}-dark.svg`;
     const alt = card.name.replace(/-/g, ' ');
 
     if (card.width === '100%') {
+      if (inHalfRow) {
+        readme += '</div>\n\n';
+        inHalfRow = false;
+      }
       readme += `<picture>\n`;
       readme += `  <source media="(prefers-color-scheme: dark)" srcset="${darkPath}">\n`;
       readme += `  <img src="${lightPath}" alt="${alt}" width="${card.width}" height="${card.height}">\n`;
       readme += `</picture>\n\n`;
     } else {
-      if (i % 2 === 0) {
+      if (!inHalfRow) {
         readme += '<div style="display: flex; justify-content: space-between;">\n';
+        inHalfRow = true;
       }
       readme += `<picture>\n`;
       readme += `  <source media="(prefers-color-scheme: dark)" srcset="${darkPath}">\n`;
       readme += `  <img src="${lightPath}" alt="${alt}" width="${card.width}" height="${card.height}">\n`;
       readme += `</picture>\n`;
-      if (i % 2 === 1 || i === cards.length - 1) {
-        readme += '</div>\n\n';
-      }
     }
   });
+
+  if (inHalfRow) {
+    readme += '</div>\n\n';
+  }
 
   readme += '---\n\n';
   readme += '*Generated with [github-profile-cards](https://github.com/sankil-sudrik/github-profile-cards)*\n';
