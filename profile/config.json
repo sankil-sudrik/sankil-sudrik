@@ -1,0 +1,67 @@
+{
+  "username": "sankil-sudrik",
+  "shortName": "SANKIL",
+  "role": "Full stack developer who builds cinematic portfolio sites",
+  "location": "Mumbai, India",
+  "about": [
+    "Building animated SVG profile cards with GitHub-style squares",
+    "Learning WebGL shaders for interactive visualizations",
+    "Shipped a real-time collaborative code editor",
+    "Started coding journey in 2024"
+  ],
+  "stack": [
+    "javascript",
+    "typescript",
+    "nodejs",
+    "react",
+    "vue",
+    "tailwindcss",
+    "postgresql",
+    "docker",
+    "git",
+    "github-actions",
+    "webpack",
+    "vite",
+    "jest",
+    "playwright",
+    "prisma",
+    "graphql"
+  ],
+  "projects": [
+    {
+      "name": "cinematic-portfolio",
+      "link": "https://github.com/sankil-sudrik/cinematic-portfolio",
+      "description": "A cinematic portfolio site with scroll-triggered animations and WebGL backgrounds",
+      "language": "TypeScript",
+      "tags": ["WebGL", "Animation", "Portfolio"]
+    },
+    {
+      "name": "collab-editor",
+      "link": "https://github.com/sankil-sudrik/collab-editor",
+      "description": "Real-time collaborative code editor with operational transforms",
+      "language": "Rust",
+      "tags": ["Real-time", "CRDT", "Editor"]
+    },
+    {
+      "name": "github-profile-cards",
+      "link": "https://github.com/sankil-sudrik/github-profile-cards",
+      "description": "Animated SVG cards for GitHub profile README built with squares",
+      "language": "JavaScript",
+      "tags": ["SVG", "Animation", "Profile"]
+    },
+    {
+      "name": "shader-playground",
+      "link": "https://github.com/sankil-sudrik/shader-playground",
+      "description": "Interactive WebGL shader playground with live preview and sharing",
+      "language": "TypeScript",
+      "tags": ["WebGL", "Shaders", "Playground"]
+    }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/sankil_sudrik",
+    "github": "https://github.com/sankil-sudrik",
+    "linkedin": "https://linkedin.com/in/sankil-sudrik",
+    "email": "mailto:sankil@example.com"
+  },
+  "photoPath": "profile/photo.jpg"
+}
