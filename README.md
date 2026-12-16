@@ -45,6 +45,9 @@
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <img src="profile/cards/project-1-light.svg" alt="project 1" width="49%" height="200">
 </picture>
+</div>
+
+<div style="display: flex; justify-content: space-between;">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <img src="profile/cards/project-2-light.svg" alt="project 2" width="49%" height="200">
