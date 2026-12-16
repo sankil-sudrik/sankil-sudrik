@@ -39,14 +39,14 @@ const README_PATH = path.resolve('README.md');
 const CARD_WIDTH_FULL = 1280;
 const CARD_WIDTH_HALF = 630;
 const CARD_HEIGHT_HEADER = 420;
-const CARD_HEIGHT_ABOUT = 320;
+const CARD_HEIGHT_ABOUT = 520;
 const CARD_HEIGHT_STACK = 280;
-const CARD_HEIGHT_STATS = 280;
-const CARD_HEIGHT_LANGS = 280;
-const CARD_HEIGHT_STREAK = 400;
-const CARD_HEIGHT_PROJECT = 200;
+const CARD_HEIGHT_STATS = 320;
+const CARD_HEIGHT_LANGS = 500;
+const CARD_HEIGHT_STREAK = 500;
+const CARD_HEIGHT_PROJECT = 380;
 const CARD_HEIGHT_LINKS = 120;
-const CARD_HEIGHT_FOOTER = 120;
+const CARD_HEIGHT_FOOTER = 160;
 
 const SQUARE_SIZE = 10;
 const SQUARE_GAP = 2;
@@ -165,65 +165,117 @@ function getSvgFooter() {
   return '</svg>';
 }
 
+const PIXEL_FONT = {
+  charWidth: 5,
+  charHeight: 7,
+  spacing: 1,
+  minSize: 4
+};
+
+const GLYPHS = {
+  'A': [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
+  'B': [0b11110, 0b10001, 0b10001, 0b11110, 0b10001, 0b10001, 0b11110],
+  'C': [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110],
+  'D': [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110],
+  'E': [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
+  'F': [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b10000],
+  'G': [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110],
+  'H': [0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
+  'I': [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b11111],
+  'J': [0b11111, 0b00010, 0b00010, 0b00010, 0b00010, 0b10010, 0b01100],
+  'K': [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001],
+  'L': [0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111],
+  'M': [0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001],
+  'N': [0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001],
+  'O': [0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
+  'P': [0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000],
+  'Q': [0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101],
+  'R': [0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001],
+  'S': [0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110],
+  'T': [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
+  'U': [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
+  'V': [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01010, 0b00100],
+  'W': [0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b11011, 0b10001],
+  'X': [0b10001, 0b10001, 0b01010, 0b00100, 0b01010, 0b10001, 0b10001],
+  'Y': [0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100],
+  'Z': [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b10000, 0b11111],
+  '0': [0b01110, 0b10011, 0b10101, 0b10101, 0b11001, 0b10001, 0b01110],
+  '1': [0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
+  '2': [0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0b01000, 0b11111],
+  '3': [0b11110, 0b00001, 0b00001, 0b01110, 0b00001, 0b00001, 0b11110],
+  '4': [0b00010, 0b00110, 0b01010, 0b10010, 0b11111, 0b00010, 0b00010],
+  '5': [0b11111, 0b10000, 0b10000, 0b11110, 0b00001, 0b00001, 0b11110],
+  '6': [0b01110, 0b10000, 0b10000, 0b11110, 0b10001, 0b10001, 0b01110],
+  '7': [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b01000, 0b01000],
+  '8': [0b01110, 0b10001, 0b10001, 0b01110, 0b10001, 0b10001, 0b01110],
+  '9': [0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00010, 0b01100],
+  ' ': [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000],
+  '-': [0b00000, 0b00000, 0b00000, 0b01110, 0b00000, 0b00000, 0b00000],
+  '.': [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b01100],
+  '(': [0b00110, 0b01000, 0b01000, 0b01000, 0b01000, 0b01000, 0b00110],
+  ')': [0b01100, 0b00010, 0b00010, 0b00010, 0b00010, 0b00010, 0b01100],
+  '>': [0b00001, 0b00010, 0b00100, 0b01000, 0b00100, 0b00010, 0b00001],
+};
+
+function measureText(text, size) {
+  const chars = text.length;
+  const charW = size * PIXEL_FONT.charWidth;
+  const spacing = size * PIXEL_FONT.spacing;
+  return chars * charW + Math.max(0, chars - 1) * spacing;
+}
+
+function measureTextHeight(size, lines = 1) {
+  const charH = size * PIXEL_FONT.charHeight;
+  const spacing = size * PIXEL_FONT.spacing;
+  return lines * charH + Math.max(0, lines - 1) * spacing;
+}
+
+function fitText(text, maxWidth, maxSize, minSize = PIXEL_FONT.minSize) {
+  for (let size = maxSize; size >= minSize; size--) {
+    if (measureText(text, size) <= maxWidth) {
+      return { text, size, width: measureText(text, size) };
+    }
+  }
+  // Truncate with ellipsis at minSize
+  let truncated = text;
+  while (measureText(truncated + '...', minSize) > maxWidth && truncated.length > 1) {
+    truncated = truncated.slice(0, -1);
+  }
+  return { text: truncated + '...', size: minSize, width: measureText(truncated + '...', minSize) };
+}
+
+function wrapText(text, maxWidth, maxSize, minSize = PIXEL_FONT.minSize) {
+  const words = text.split(' ');
+  const lines = [];
+  let currentLine = '';
+
+  for (const word of words) {
+    const testLine = currentLine ? currentLine + ' ' + word : word;
+    const fitted = fitText(testLine, maxWidth, maxSize, minSize);
+    if (fitted.text !== testLine) {
+      if (currentLine) {
+        lines.push(fitText(currentLine, maxWidth, maxSize, minSize));
+      }
+      currentLine = word;
+    } else {
+      currentLine = testLine;
+    }
+  }
+  if (currentLine) {
+    lines.push(fitText(currentLine, maxWidth, maxSize, minSize));
+  }
+  return lines;
+}
+
 function drawPixelFontText(svgParts, text, x, y, size, theme, className = 'text-square', delay = 0) {
   const c = COLORS[theme];
-  const pixelFont5x7 = {
-    'A': [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-    'B': [0b11110, 0b10001, 0b10001, 0b11110, 0b10001, 0b10001, 0b11110],
-    'C': [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110],
-    'D': [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110],
-    'E': [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
-    'F': [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b10000],
-    'G': [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110],
-    'H': [0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-    'I': [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b11111],
-    'J': [0b11111, 0b00010, 0b00010, 0b00010, 0b00010, 0b10010, 0b01100],
-    'K': [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001],
-    'L': [0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111],
-    'M': [0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001],
-    'N': [0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001],
-    'O': [0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-    'P': [0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000],
-    'Q': [0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101],
-    'R': [0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001],
-    'S': [0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110],
-    'T': [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
-    'U': [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-    'V': [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01010, 0b00100],
-    'W': [0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b11011, 0b10001],
-    'X': [0b10001, 0b10001, 0b01010, 0b00100, 0b01010, 0b10001, 0b10001],
-    'Y': [0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100],
-    'Z': [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b10000, 0b11111],
-    '0': [0b01110, 0b10011, 0b10101, 0b10101, 0b11001, 0b10001, 0b01110],
-    '1': [0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
-    '2': [0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0b01000, 0b11111],
-    '3': [0b11110, 0b00001, 0b00001, 0b01110, 0b00001, 0b00001, 0b11110],
-    '4': [0b00010, 0b00110, 0b01010, 0b10010, 0b11111, 0b00010, 0b00010],
-    '5': [0b11111, 0b10000, 0b10000, 0b11110, 0b00001, 0b00001, 0b11110],
-    '6': [0b01110, 0b10000, 0b10000, 0b11110, 0b10001, 0b10001, 0b01110],
-    '7': [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b01000, 0b01000],
-    '8': [0b01110, 0b10001, 0b10001, 0b01110, 0b10001, 0b10001, 0b01110],
-    '9': [0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00010, 0b01100],
-    ' ': [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000],
-    '-': [0b00000, 0b00000, 0b00000, 0b01110, 0b00000, 0b00000, 0b00000],
-    '.': [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b01100],
-    '(': [0b00110, 0b01000, 0b01000, 0b01000, 0b01000, 0b01000, 0b00110],
-    ')': [0b01100, 0b00010, 0b00010, 0b00010, 0b00010, 0b00010, 0b01100],
-    '-': [0b00000, 0b00000, 0b00000, 0b01110, 0b00000, 0b00000, 0b00000],
-    '>': [0b00001, 0b00010, 0b00100, 0b01000, 0b00100, 0b00010, 0b00001],
-    'H': [0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-    'E': [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
-    'A': [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-    'D': [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110],
-  };
-
-  const charWidth = size * 5;
-  const charHeight = size * 7;
-  const spacing = size;
+  const charWidth = size * PIXEL_FONT.charWidth;
+  const charHeight = size * PIXEL_FONT.charHeight;
+  const spacing = size * PIXEL_FONT.spacing;
 
   let charX = x;
   for (const char of text.toUpperCase()) {
-    const glyph = pixelFont5x7[char] || pixelFont5x7[' '];
+    const glyph = GLYPHS[char] || GLYPHS[' '];
     for (let row = 0; row < 7; row++) {
       const bits = glyph[row];
       for (let col = 0; col < 5; col++) {
@@ -237,6 +289,17 @@ function drawPixelFontText(svgParts, text, x, y, size, theme, className = 'text-
     }
     charX += charWidth + spacing;
   }
+}
+
+function drawWrappedText(svgParts, text, x, y, maxWidth, maxSize, theme, className = 'text-square', delay = 0, lineHeight = 1.4) {
+  const lines = wrapText(text, maxWidth, maxSize);
+  let currentY = y;
+  for (let i = 0; i < lines.length; i++) {
+    const { text: lineText, size } = lines[i];
+    drawPixelFontText(svgParts, lineText, x, currentY, size, theme, className, delay + i * 0.1);
+    currentY += size * PIXEL_FONT.charHeight * lineHeight;
+  }
+  return currentY;
 }
 
 async function renderHeaderCard(theme) {
@@ -299,16 +362,19 @@ async function renderHeaderCard(theme) {
   // Name in pixel font - right side
   const nameX = 480;
   const nameY = 100;
+  const textAreaWidth = width - nameX - 40;
+
   drawPixelFontText(parts, config.shortName, nameX, nameY, 12, theme, 'text-square', 0.5);
 
-  // Role and location
-  const roleY = nameY + 12 * 7 + 30;
-  drawPixelFontText(parts, config.role, nameX, roleY, 6, theme, 'text-square', 1.5);
-  drawPixelFontText(parts, config.location, nameX, roleY + 50, 6, theme, 'text-square', 1.7);
+  // Role and location - wrapped to fit
+  const roleY = nameY + 12 * PIXEL_FONT.charHeight + 30;
+  drawWrappedText(parts, config.role, nameX, roleY, textAreaWidth, 6, theme, 'text-square', 1.5);
+  const locationY = roleY + 6 * PIXEL_FONT.charHeight * 1.4 + 20;
+  drawWrappedText(parts, config.location, nameX, locationY, textAreaWidth, 5, theme, 'text-square', 1.7);
 
   // Contribution graph background (random)
   const graphX = 480;
-  const graphY = roleY + 100;
+  const graphY = locationY + 30;
   const graphCols = 52;
   const graphRows = 7;
   for (let w = 0; w < graphCols; w++) {
@@ -339,35 +405,42 @@ async function renderAboutCard(theme) {
 
   const startX = 40;
   const startY = 40;
-  const lineHeight = 50;
-  const hashSize = 8;
+  const hashX = startX + 20;
+  const msgX = hashX + 7 * 6 + 10;
+  const dateX = width - 140;
+  const msgMaxWidth = dateX - msgX - 20;
+  let currentY = startY;
+  const lineSpacing = 1.5;
 
   commits.forEach((commit, i) => {
-    const y = startY + i * lineHeight;
     const hash = hashString(commit.msg + commit.date).toString(16).substring(0, 7);
     const delay = i * 0.3;
 
     // Branch line
     if (i < commits.length - 1) {
-      parts.push(`<line x1="${startX + 5}" y1="${y + 15}" x2="${startX + 5}" y2="${y + lineHeight - 5}" stroke="${c.textSecondary}" stroke-width="2" stroke-dasharray="4,4" class="square" style="animation-delay: ${delay}s"/>`);
+      const nextY = currentY + 6 * PIXEL_FONT.charHeight * lineSpacing + 20;
+      parts.push(`<line x1="${startX + 5}" y1="${currentY + 15}" x2="${startX + 5}" y2="${nextY - 5}" stroke="${c.textSecondary}" stroke-width="2" stroke-dasharray="4,4" class="square" style="animation-delay: ${delay}s"/>`);
     }
 
     // Commit dot
-    parts.push(`<circle cx="${startX + 5}" cy="${y + 15}" r="5" fill="${c.text}" class="square" style="animation-delay: ${delay}s"/>`);
+    parts.push(`<circle cx="${startX + 5}" cy="${currentY + 15}" r="5" fill="${c.text}" class="square" style="animation-delay: ${delay}s"/>`);
 
     // Hash
-    drawPixelFontText(parts, hash, startX + 20, y, 6, theme, 'text-square', delay + 0.1);
+    drawPixelFontText(parts, hash, hashX, currentY, 6, theme, 'text-square', delay + 0.1);
 
-    // Message
-    drawPixelFontText(parts, commit.msg, startX + 20 + 7 * 6 + 10, y, 6, theme, 'text-square', delay + 0.15);
+    // Message - wrapped
+    const afterMsgY = drawWrappedText(parts, commit.msg, msgX, currentY, msgMaxWidth, 5, theme, 'text-square', delay + 0.15);
 
-    // Date
-    drawPixelFontText(parts, commit.date, width - 140, y, 5, theme, 'text-square', delay + 0.2);
+    // Date - fit within available space
+    const dateFitted = fitText(commit.date, width - dateX - 10, 5);
+    drawPixelFontText(parts, dateFitted.text, dateX, currentY, dateFitted.size, theme, 'text-square', delay + 0.2);
 
     // HEAD
     if (commit.head) {
-      drawPixelFontText(parts, '(HEAD -> main)', startX + 20 + 7 * 6 + 10, y + 25, 5, theme, 'text-square', delay + 0.25);
+      drawPixelFontText(parts, '(HEAD -> main)', msgX, afterMsgY + 5, 5, theme, 'text-square', delay + 0.25);
     }
+
+    currentY = afterMsgY + 20;
   });
 
   parts.push(getSvgFooter());
@@ -416,8 +489,10 @@ async function renderStackCard(theme) {
       parts.push(`<rect x="${x + tileSize * 0.2}" y="${y + tileSize * 0.4}" width="${tileSize * 0.6}" height="3" rx="1.5" fill="${c.text}" class="square" style="animation-delay: ${delay + 0.1}s"/>`);
     }
 
-    // Name
-    drawPixelFontText(parts, tool, x, y + tileSize + 5, 4, theme, 'text-square', delay + 0.15);
+    // Name - fit within tile width
+    const labelY = y + tileSize + 5;
+    const fitted = fitText(tool, tileSize, 4);
+    drawPixelFontText(parts, fitted.text, x + (tileSize - fitted.width) / 2, labelY, fitted.size, theme, 'text-square', delay + 0.15);
   }
 
   parts.push(getSvgFooter());
@@ -442,12 +517,13 @@ async function renderStatsCard(theme) {
   const logMax = Math.log10(maxVal + 1);
   const barWidth = 50;
   const barGap = 20;
-  const startX = (width - (stats.length * (barWidth + barGap) - barGap)) / 2;
-  const baseY = height - 60;
+  const slotWidth = barWidth + barGap;
+  const startX = (width - (stats.length * slotWidth - barGap)) / 2;
+  const baseY = height - 80;
   const maxHeight = 180;
 
   stats.forEach((stat, i) => {
-    const x = startX + i * (barWidth + barGap);
+    const x = startX + i * slotWidth;
     const logVal = Math.log10(stat.value + 1);
     const barHeight = (logVal / logMax) * maxHeight;
     const numBlocks = Math.ceil(barHeight / 12);
@@ -461,11 +537,15 @@ async function renderStatsCard(theme) {
       parts.push(`<rect x="${x}" y="${blockY}" width="${barWidth}" height="10" rx="2" fill="${c.squares[colorIdx]}" class="square" style="animation-delay: ${blockDelay}s"/>`);
     }
 
-    // Value on top
-    drawPixelFontText(parts, stat.value.toLocaleString(), x + barWidth / 2 - 20, baseY - barHeight - 25, 6, theme, 'text-square', delay + numBlocks * 0.05 + 0.2);
+    // Value on top - centered on bar
+    const valueStr = stat.value.toLocaleString();
+    const valueWidth = measureText(valueStr, 6);
+    drawPixelFontText(parts, valueStr, x + barWidth / 2 - valueWidth / 2, baseY - barHeight - 25, 6, theme, 'text-square', delay + numBlocks * 0.05 + 0.2);
 
-    // Label
-    drawPixelFontText(parts, stat.label, x + barWidth / 2 - 15, baseY + 20, 5, theme, 'text-square', delay + 0.3);
+    // Label - fit within slot width
+    const labelY = baseY + 20;
+    const fitted = fitText(stat.label, slotWidth, 5);
+    drawPixelFontText(parts, fitted.text, x + slotWidth / 2 - fitted.width / 2, labelY, fitted.size, theme, 'text-square', delay + 0.3);
   });
 
   if (githubData._sample) {
@@ -495,8 +575,9 @@ async function renderLanguagesCard(theme) {
   const totalSize = sortedLangs.reduce((sum, [, size]) => sum + size, 0);
 
   const gridSize = 10;
-  const squareSize = 30;
-  const startX = (width - gridSize * (squareSize + 4)) / 2;
+  const squareSize = 28;
+  const squareGap = 4;
+  const startX = (width - gridSize * (squareSize + squareGap)) / 2;
   const startY = 40;
 
   let filled = 0;
@@ -510,8 +591,8 @@ async function renderLanguagesCard(theme) {
     for (let s = 0; s < numSquares && filled < totalSquares; s++) {
       const row = Math.floor(filled / gridSize);
       const col = filled % gridSize;
-      const x = startX + col * (squareSize + 4);
-      const y = startY + row * (squareSize + 4);
+      const x = startX + col * (squareSize + squareGap);
+      const y = startY + row * (squareSize + squareGap);
       const delay = filled * 0.02;
       parts.push(`<rect x="${x}" y="${y}" width="${squareSize}" height="${squareSize}" rx="4" fill="${color}" class="square" style="animation-delay: ${delay}s"/>`);
       filled++;
@@ -522,22 +603,24 @@ async function renderLanguagesCard(theme) {
   while (filled < totalSquares) {
     const row = Math.floor(filled / gridSize);
     const col = filled % gridSize;
-    const x = startX + col * (squareSize + 4);
-    const y = startY + row * (squareSize + 4);
+    const x = startX + col * (squareSize + squareGap);
+    const y = startY + row * (squareSize + squareGap);
     const delay = filled * 0.02;
     parts.push(`<rect x="${x}" y="${y}" width="${squareSize}" height="${squareSize}" rx="4" fill="${c.emptySquare}" class="square" style="animation-delay: ${delay}s"/>`);
     filled++;
   }
 
   // Legend
-  let legendY = startY + gridSize * (squareSize + 4) + 20;
-  sortedLangs.slice(0, 5).forEach(([name, size], i) => {
+  let legendY = startY + gridSize * (squareSize + squareGap) + 20;
+  sortedLangs.slice(0, 4).forEach(([name, size], i) => {
     const percentage = ((size / totalSize) * 100).toFixed(1);
     const color = c.squares[i % c.squares.length];
     const legendX = startX;
     parts.push(`<rect x="${legendX}" y="${legendY}" width="12" height="12" rx="2" fill="${color}"/>`);
-    drawPixelFontText(parts, `${name} ${percentage}%`, legendX + 20, legendY + 2, 5, theme, 'text-square', 0);
-    legendY += 18;
+    const label = `${name} ${percentage}%`;
+    const fitted = fitText(label, width - legendX - 40, 5);
+    drawPixelFontText(parts, fitted.text, legendX + 20, legendY + 2, fitted.size, theme, 'text-square', 0);
+    legendY += 20;
   });
 
   if (githubData._sample) {
@@ -639,13 +722,31 @@ async function renderStreakCard(theme) {
 
   // Stats on the right
   const statsX = graphX + 53 * (squareSize + squareGap) + 40;
-  const statsY = graphY;
-  drawPixelFontText(parts, 'TOTAL', statsX, statsY, 6, theme, 'text-square', 3);
-  drawPixelFontText(parts, totalContributions.toLocaleString(), statsX, statsY + 30, 10, theme, 'text-square', 3.1);
-  drawPixelFontText(parts, 'CURRENT STREAK', statsX, statsY + 80, 6, theme, 'text-square', 3.2);
-  drawPixelFontText(parts, currentStreak.toString(), statsX, statsY + 110, 10, theme, 'text-square', 3.3);
-  drawPixelFontText(parts, 'LONGEST STREAK', statsX, statsY + 160, 6, theme, 'text-square', 3.4);
-  drawPixelFontText(parts, longestStreak.toString(), statsX, statsY + 190, 10, theme, 'text-square', 3.5);
+  const statsMaxWidth = width - statsX - 20;
+  let statsY = graphY;
+
+  const totalLabel = fitText('TOTAL', statsMaxWidth, 5);
+  drawPixelFontText(parts, totalLabel.text, statsX, statsY, totalLabel.size, theme, 'text-square', 3);
+  statsY += totalLabel.size * PIXEL_FONT.charHeight * 1.4 + 8;
+
+  const totalVal = fitText(totalContributions.toLocaleString(), statsMaxWidth, 8);
+  drawPixelFontText(parts, totalVal.text, statsX, statsY, totalVal.size, theme, 'text-square', 3.1);
+  statsY += totalVal.size * PIXEL_FONT.charHeight * 1.4 + 15;
+
+  const streakLabel = fitText('CURRENT STREAK', statsMaxWidth, 5);
+  drawPixelFontText(parts, streakLabel.text, statsX, statsY, streakLabel.size, theme, 'text-square', 3.2);
+  statsY += streakLabel.size * PIXEL_FONT.charHeight * 1.4 + 8;
+
+  const streakVal = fitText(currentStreak.toString(), statsMaxWidth, 8);
+  drawPixelFontText(parts, streakVal.text, statsX, statsY, streakVal.size, theme, 'text-square', 3.3);
+  statsY += streakVal.size * PIXEL_FONT.charHeight * 1.4 + 15;
+
+  const longestLabel = fitText('LONGEST STREAK', statsMaxWidth, 5);
+  drawPixelFontText(parts, longestLabel.text, statsX, statsY, longestLabel.size, theme, 'text-square', 3.4);
+  statsY += longestLabel.size * PIXEL_FONT.charHeight * 1.4 + 8;
+
+  const longestVal = fitText(longestStreak.toString(), statsMaxWidth, 8);
+  drawPixelFontText(parts, longestVal.text, statsX, statsY, longestVal.size, theme, 'text-square', 3.5);
 
   if (githubData._sample) {
     drawPixelFontText(parts, 'Sample data', width / 2 - 30, height - 20, 4, theme, 'text-square', 0);
@@ -658,10 +759,10 @@ async function renderStreakCard(theme) {
 async function renderProjectsHeaderCard(theme) {
   const c = COLORS[theme];
   const width = CARD_WIDTH_FULL;
-  const height = 100;
+  const height = 140;
   const parts = [getSvgHeader(width, height, theme)];
 
-  drawPixelFontText(parts, 'PINNED REPOSITORIES', 40, 40, 10, theme, 'text-square', 0.5);
+  drawPixelFontText(parts, 'PINNED REPOSITORIES', 40, 70, 10, theme, 'text-square', 0.5);
 
   parts.push(getSvgFooter());
   return parts.join('\n');
@@ -674,24 +775,33 @@ async function renderProjectCard(project, theme, index) {
   const parts = [getSvgHeader(width, height, theme)];
 
   const delay = index * 0.2;
+  const padding = 20;
+  const textMaxWidth = width - padding * 2;
 
-  // Repo name
-  drawPixelFontText(parts, project.name, 20, 30, 8, theme, 'text-square', delay);
+  // Repo name - fit
+  const nameFitted = fitText(project.name, textMaxWidth, 8);
+  drawPixelFontText(parts, nameFitted.text, padding, 30, nameFitted.size, theme, 'text-square', delay);
 
-  // Description
-  drawPixelFontText(parts, project.description || 'No description', 20, 70, 5, theme, 'text-square', delay + 0.1);
+  // Description - wrapped
+  let currentY = 30 + nameFitted.size * PIXEL_FONT.charHeight * 1.4 + 10;
+  currentY = drawWrappedText(parts, project.description || 'No description', padding, currentY, textMaxWidth, 5, theme, 'text-square', delay + 0.1);
 
   // Language dot
   const langColor = project.languageColor || '#8b949e';
-  parts.push(`<circle cx="20" cy="130" r="6" fill="${langColor}" class="square" style="animation-delay: ${delay + 0.2}s"/>`);
-  drawPixelFontText(parts, project.language || 'Unknown', 35, 130, 5, theme, 'text-square', delay + 0.2);
+  parts.push(`<circle cx="${padding}" cy="${currentY + 15}" r="6" fill="${langColor}" class="square" style="animation-delay: ${delay + 0.2}s"/>`);
+  const langFitted = fitText(project.language || 'Unknown', textMaxWidth - 25, 5);
+  drawPixelFontText(parts, langFitted.text, padding + 15, currentY + 15, langFitted.size, theme, 'text-square', delay + 0.2);
 
-  // Tags
-  let tagX = 20;
+  currentY += 30;
+
+  // Tags - fit within card width
+  let tagX = padding;
   (project.tags || []).forEach((tag, i) => {
-    const tagWidth = tag.length * 5 + 12;
-    parts.push(`<rect x="${tagX}" y="150" width="${tagWidth}" height="20" rx="4" fill="${c.squares[1]}" class="square" style="animation-delay: ${delay + 0.3 + i * 0.05}s"/>`);
-    drawPixelFontText(parts, tag, tagX + 6, 152, 4, theme, 'text-square', delay + 0.35 + i * 0.05);
+    const tagFitted = fitText(tag, textMaxWidth - tagX - padding, 4);
+    const tagWidth = tagFitted.width + 12;
+    if (tagX + tagWidth > width - padding) return; // skip if no space
+    parts.push(`<rect x="${tagX}" y="${currentY}" width="${tagWidth}" height="20" rx="4" fill="${c.squares[1]}" class="square" style="animation-delay: ${delay + 0.3 + i * 0.05}s"/>`);
+    drawPixelFontText(parts, tagFitted.text, tagX + 6, currentY + 2, tagFitted.size, theme, 'text-square', delay + 0.35 + i * 0.05);
     tagX += tagWidth + 8;
   });
 
@@ -773,7 +883,8 @@ async function renderFooterCard(theme) {
     parts.push(`<rect x="${barX + i * segmentWidth}" y="${barY}" width="${segmentWidth - 2}" height="${barHeight}" rx="2" fill="${c.squares[colorIdx]}" class="square" style="animation-delay: ${delay}s"/>`);
   }
 
-  drawPixelFontText(parts, 'Everything up-to-date', 40, barY + barHeight + 25, 6, theme, 'text-square', 3);
+  const msgFitted = fitText('Everything up-to-date', width - 80, 6);
+  drawPixelFontText(parts, msgFitted.text, 40, barY + barHeight + 25, msgFitted.size, theme, 'text-square', 3);
 
   parts.push(getSvgFooter());
   return parts.join('\n');
@@ -787,7 +898,7 @@ function generateReadme() {
     { name: 'stats', width: '49%', height: CARD_HEIGHT_STATS },
     { name: 'languages', width: '49%', height: CARD_HEIGHT_LANGS },
     { name: 'streak', width: '100%', height: CARD_HEIGHT_STREAK },
-    { name: 'projects-header', width: '100%', height: 100 },
+    { name: 'projects-header', width: '100%', height: 140 },
     { name: 'project-0', width: '49%', height: CARD_HEIGHT_PROJECT },
     { name: 'project-1', width: '49%', height: CARD_HEIGHT_PROJECT },
     { name: 'project-2', width: '49%', height: CARD_HEIGHT_PROJECT },
@@ -798,6 +909,7 @@ function generateReadme() {
 
   let readme = '# ' + config.shortName + '\n\n';
   let inHalfRow = false;
+  let halfCount = 0;
 
   cards.forEach((card) => {
     const lightPath = `profile/cards/${card.name}-light.svg`;
@@ -808,6 +920,7 @@ function generateReadme() {
       if (inHalfRow) {
         readme += '</div>\n\n';
         inHalfRow = false;
+        halfCount = 0;
       }
       readme += `<picture>\n`;
       readme += `  <source media="(prefers-color-scheme: dark)" srcset="${darkPath}">\n`;
@@ -817,11 +930,18 @@ function generateReadme() {
       if (!inHalfRow) {
         readme += '<div style="display: flex; justify-content: space-between;">\n';
         inHalfRow = true;
+        halfCount = 0;
       }
       readme += `<picture>\n`;
       readme += `  <source media="(prefers-color-scheme: dark)" srcset="${darkPath}">\n`;
       readme += `  <img src="${lightPath}" alt="${alt}" width="${card.width}" height="${card.height}">\n`;
       readme += `</picture>\n`;
+      halfCount++;
+      if (halfCount === 2) {
+        readme += '</div>\n\n';
+        inHalfRow = false;
+        halfCount = 0;
+      }
     }
   });
 

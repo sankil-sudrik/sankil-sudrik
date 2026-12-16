@@ -7,7 +7,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <img src="profile/cards/about-light.svg" alt="about" width="100%" height="320">
+  <img src="profile/cards/about-light.svg" alt="about" width="100%" height="520">
 </picture>
 
 <picture>
@@ -18,43 +18,43 @@
 <div style="display: flex; justify-content: space-between;">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
-  <img src="profile/cards/stats-light.svg" alt="stats" width="49%" height="280">
+  <img src="profile/cards/stats-light.svg" alt="stats" width="49%" height="320">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <img src="profile/cards/languages-light.svg" alt="languages" width="49%" height="280">
+  <img src="profile/cards/languages-light.svg" alt="languages" width="49%" height="500">
 </picture>
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
-  <img src="profile/cards/streak-light.svg" alt="streak" width="100%" height="400">
+  <img src="profile/cards/streak-light.svg" alt="streak" width="100%" height="500">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-header-dark.svg">
-  <img src="profile/cards/projects-header-light.svg" alt="projects header" width="100%" height="100">
+  <img src="profile/cards/projects-header-light.svg" alt="projects header" width="100%" height="140">
 </picture>
 
 <div style="display: flex; justify-content: space-between;">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
-  <img src="profile/cards/project-0-light.svg" alt="project 0" width="49%" height="200">
+  <img src="profile/cards/project-0-light.svg" alt="project 0" width="49%" height="380">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
-  <img src="profile/cards/project-1-light.svg" alt="project 1" width="49%" height="200">
+  <img src="profile/cards/project-1-light.svg" alt="project 1" width="49%" height="380">
 </picture>
 </div>
 
 <div style="display: flex; justify-content: space-between;">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
-  <img src="profile/cards/project-2-light.svg" alt="project 2" width="49%" height="200">
+  <img src="profile/cards/project-2-light.svg" alt="project 2" width="49%" height="380">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <img src="profile/cards/project-3-light.svg" alt="project 3" width="49%" height="200">
+  <img src="profile/cards/project-3-light.svg" alt="project 3" width="49%" height="380">
 </picture>
 </div>
 
@@ -65,7 +65,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
-  <img src="profile/cards/footer-light.svg" alt="footer" width="100%" height="120">
+  <img src="profile/cards/footer-light.svg" alt="footer" width="100%" height="160">
 </picture>
 
 ---

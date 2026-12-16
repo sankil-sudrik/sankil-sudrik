@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="120" viewBox="0 0 1280 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<svg width="1280" height="160" viewBox="0 0 1280 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Profile Card</title>
   <desc id="desc">Animated profile card</desc>
   <defs>
@@ -24,9 +24,9 @@
       .delayed { animation: none !important; opacity: 1 !important; }
     }
   
-      .square { animation: build 13.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: center; }
-      .text-square { animation: fadeIn 13.2s ease-out infinite; }
-      .sweep { animation: sweep 13.2s linear infinite; }
+      .square { animation: build 12.0s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: center; }
+      .text-square { animation: fadeIn 12.0s ease-out infinite; }
+      .sweep { animation: sweep 12.0s linear infinite; }
       @keyframes sweep {
         0% { opacity: 0; }
         54.54545454545454% { opacity: 1; }
@@ -35,7 +35,7 @@
       }
     ]]></style>
   </defs>
-  <rect width="1280" height="120" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+  <rect width="1280" height="160" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
 
 <rect x="48" y="30" width="8" height="8" fill="#FBF3EC" class="text-square" style="animation-delay: 0.51s"/>
 <rect x="56" y="30" width="8" height="8" fill="#FBF3EC" class="text-square" style="animation-delay: 0.52s"/>
