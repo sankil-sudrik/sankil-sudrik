@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 672 commits, 2 pull requests, 0 issues, 1 star, 29 repos."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size: HTML 76%, Python 9%, Kotlin 5%, JavaScript 5%, TypeScript 3%, Other 2%."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 674 commits, 2 pull requests, 0 issues, 1 star, 30 repos."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size: HTML 74%, Python 9%, JavaScript 5%, Kotlin 5%, TypeScript 3%, Other 4%."></picture>
 </p>
 
 <p align="center">
@@ -37,6 +37,7 @@
 <a href="https://sankil-sudrik.github.io/portfolio-3d/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="Portfolio"></picture></a>
 <a href="https://github.com/sankil-sudrik"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
 <a href="https://www.linkedin.com/in/sankil-sudrik"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
+<a href="mailto:sankilsudrik@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="Email"></picture></a>
 </p>
 
 <p align="center">
