@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 671 commits, 2 pull requests, 0 issues, 1 star, 29 repos."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size: HTML 76%, Python 9%, Kotlin 5%, JavaScript 5%, TypeScript 3%, Other 2%."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): 420 commits, 36 pull requests, 12 issues, 8 stars, 24 repos."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size (sample data): Python 46%, TypeScript 22%, JavaScript 14%, Kotlin 9%, HTML 6%, CSS 3%."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph: 675 contributions in the last 12 months. Current streak 4 days, longest streak 11 days (Aug 27 - Sep 6, 2026)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph (sample data): 1,115 contributions in the last 12 months. Current streak 8 days, longest streak 30 days (Jul 12 - Aug 10, 2026)."></picture>
 </p>
 
 <p align="center">

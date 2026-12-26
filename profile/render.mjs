@@ -8,6 +8,9 @@ import subsetFont from 'subset-font';
 const here = new URL('./', import.meta.url);
 const read = (file) => fs.readFileSync(new URL(file, here));
 const config = JSON.parse(read('config.json'));
+const color = process.env.CARD_COLOR || config.color; // CARD_COLOR=blue npm run render tries another one
+const palette = config.colors[color];
+if (!palette) throw new Error(`Unknown color "${color}". Choose one of: ${Object.keys(config.colors).join(', ')}`);
 const dataFile = new URL('data/github.json', here);
 const isSample = !fs.existsSync(dataFile);
 
@@ -69,7 +72,7 @@ const span = (s) => (s.length ? (s.from === s.to ? day(s.from, true) : `${day(s.
 class Card {
   constructor(name, width, height, theme, period = 12) {
     Object.assign(this, { name, width, height, theme, period });
-    this.c = config.colors[theme];
+    this.c = palette[theme];
     this.accent = theme === 'dark' ? this.c.squares[4] : this.c.squares[3];
     this.body = [];
     this.defs = [];
@@ -404,7 +407,7 @@ async function photoShades() {
 
 // Darkest to brightest. Light mode runs from full squares to pale ones, dark mode the other way round.
 function faceRamp(theme) {
-  const s = config.colors[theme].squares;
+  const s = palette[theme].squares;
   return theme === 'light'
     ? [mix(s[4], '#000000', 0.45), s[4], mix(s[4], s[3], 0.6), mix(s[3], s[2], 0.45), s[2], mix(s[2], s[1], 0.55), s[1]]
     : [mix(s[0], s[1], 0.55), s[1], s[2], mix(s[2], s[3], 0.6), mix(s[3], s[4], 0.45), s[4], mix(s[4], '#ffffff', 0.45)];

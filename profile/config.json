@@ -69,14 +69,47 @@
     { "label": "Email", "url": "", "icon": "mail" }
   ],
   "ignoreRepos": [],
+  "color": "cyan",
   "colors": {
-    "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    "cyan": {
+      "light": {
+        "card": "#EFF9FB", "border": "#C9E6EC", "text": "#06191D", "muted": "#4F7178",
+        "squares": ["#DCEEF2", "#A9E1EC", "#4FC3D9", "#0A7E9B", "#0B4A59"]
+      },
+      "dark": {
+        "card": "#07141A", "border": "#17323A", "text": "#EAF8FB", "muted": "#86A5AC",
+        "squares": ["#0C2229", "#0B4A5A", "#0A7C95", "#12B5D6", "#5CE8FF"]
+      }
     },
-    "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    "blue": {
+      "light": {
+        "card": "#F0F4FC", "border": "#CBD7EE", "text": "#0A1228", "muted": "#566482",
+        "squares": ["#DEE6F5", "#B0C5F0", "#6488DD", "#1D4ED8", "#12296E"]
+      },
+      "dark": {
+        "card": "#080D1C", "border": "#1B2747", "text": "#EDF2FE", "muted": "#8B99BA",
+        "squares": ["#101A33", "#16307A", "#1E48BE", "#2F6BFF", "#7FA8FF"]
+      }
+    },
+    "yellow": {
+      "light": {
+        "card": "#FEFAEC", "border": "#EBDDB0", "text": "#1F1803", "muted": "#75673F",
+        "squares": ["#F5ECCF", "#F5DC85", "#E3B21C", "#966700", "#573B00"]
+      },
+      "dark": {
+        "card": "#141005", "border": "#332A10", "text": "#FDF8E7", "muted": "#A99C78",
+        "squares": ["#241D0A", "#5C4708", "#9A770C", "#E0AE12", "#FFDD4A"]
+      }
+    },
+    "red": {
+      "light": {
+        "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+        "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      },
+      "dark": {
+        "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+        "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      }
     }
   }
 }
