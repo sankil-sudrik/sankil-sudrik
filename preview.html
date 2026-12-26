@@ -1,318 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Profile Cards Preview</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      background: #f6f8fa;
-      color: #24292e;
-      min-height: 100vh;
-      padding: 40px 20px;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      margin-bottom: 32px;
-      font-size: 28px;
-      font-weight: 600;
-    }
-
-    .theme-toggle {
-      margin-bottom: 32px;
-      padding: 16px;
-      background: white;
-      border-radius: 8px;
-      border: 1px solid #d1d9e0;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .theme-toggle label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .card-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .card-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .card-row.full-width .card {
-      width: 100%;
-    }
-
-    .card-row.half-width .card {
-      width: calc(50% - 8px);
-      min-width: 300px;
-    }
-
-    .card-row.quarter-width .card {
-      width: calc(25% - 12px);
-      min-width: 200px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #d1d9e0;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-
-    .card img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .card-label {
-      padding: 8px 12px;
-      background: #f6f8fa;
-      border-top: 1px solid #d1d9e0;
-      font-size: 12px;
-      font-family: monospace;
-      color: #586069;
-    }
-
-    .dark-mode {
-      background: #0d1117;
-      color: #e6edf3;
-    }
-
-    .dark-mode .theme-toggle {
-      background: #161b22;
-      border-color: #30363d;
-    }
-
-    .dark-mode .card {
-      background: #161b22;
-      border-color: #30363d;
-    }
-
-    .dark-mode .card-label {
-      background: #0d1117;
-      border-color: #30363d;
-      color: #8b949e;
-    }
-
-    .dark-mode h1 {
-      color: #e6edf3;
-    }
-
-    .legend {
-      display: flex;
-      gap: 16px;
-      margin-top: 24px;
-      padding: 16px;
-      background: white;
-      border-radius: 8px;
-      border: 1px solid #d1d9e0;
-      flex-wrap: wrap;
-    }
-
-    .dark-mode .legend {
-      background: #161b22;
-      border-color: #30363d;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .legend-color {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      border: 1px solid #d1d9e0;
-    }
-
-    .dark-mode .legend-color {
-      border-color: #30363d;
-    }
-
-    @media (max-width: 1000px) {
-      .card-row.half-width .card {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .card-row.quarter-width .card {
-        width: calc(50% - 8px);
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile README preview</title>
+<meta name="claude:search" content="Preview of a GitHub profile README made of animated SVG cards, shown in light and dark at GitHub's README width.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;display:flex;flex-wrap:wrap}
+section{flex:1 1 900px;min-width:0;padding:32px 16px}
+.light{background:#fff;color:#1f2328}.dark{background:#0d1117;color:#f0f6fc}
+h2{font-size:16px;font-weight:600;margin:0 auto 16px;max-width:846px}
+article{max-width:846px;margin:auto}
+p{margin:0 0 16px}img{max-width:100%;vertical-align:middle}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>GitHub Profile Cards Preview</h1>
+<section class="light"><h2>Light</h2><article>
+<p align="center">
+<img src="profile/cards/header-light.svg" width="100%" alt="SANKIL: AIML developer who builds ML tools and full-stack apps. Ahmedabad, India.">
+</p>
 
-    <div class="theme-toggle">
-      <label><input type="radio" name="theme" value="light" checked> Light</label>
-      <label><input type="radio" name="theme" value="dark"> Dark</label>
-      <label><input type="radio" name="theme" value="auto"> Auto (OS)</label>
-      <span style="margin-left: auto; font-size: 13px; color: #586069;">GitHub README width: 1280px</span>
-    </div>
+<p align="center">
+<img src="profile/cards/about-light.svg" width="100%" alt="About me, as a git log. Building EloSight, a model that predicts human chess moves (today). Learning sequence models in PyTorch: CNN + GRU (this week). Shipped Nakli Dawa Check for AWS Winter Hacks 2026 (Dec 2026). Started CSE-AIML at VIT Bhopal (2025).">
+</p>
 
-    <div class="card-grid" id="cardGrid"></div>
+<p align="center">
+<img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, PyTorch, scikit-learn, Pandas, NumPy, Streamlit, FastAPI, Flask, TypeScript, React, Next.js, Tailwind CSS, Kotlin, Supabase, AWS, Git.">
+</p>
 
-    <div class="legend">
-      <div class="legend-item">
-        <div class="legend-color" style="background: #F1E2DD"></div>
-        <span>Light: Empty</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #F7C6BF"></div>
-        <span>Light: Low</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #F08A80"></div>
-        <span>Light: Medium</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #E1141A"></div>
-        <span>Light: High</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #9A0B10"></div>
-        <span>Light: Max</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #24100F"></div>
-        <span>Dark: Empty</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #5A0D12"></div>
-        <span>Dark: Low</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #9A1218"></div>
-        <span>Dark: Medium</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #E1141A"></div>
-        <span>Dark: High</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-color" style="background: #FF5A5E"></div>
-        <span>Dark: Max</span>
-      </div>
-    </div>
-  </div>
+<p align="center">
+<img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): 420 commits, 36 pull requests, 12 issues, 8 stars, 24 repos.">
+<img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size (sample data): Python 46%, TypeScript 22%, JavaScript 14%, Kotlin 9%, HTML 6%, CSS 3%.">
+</p>
 
-  <script>
-    const cardOrder = [
-      { name: 'header', width: 'full', height: 420 },
-      { name: 'about', width: 'full', height: 320 },
-      { name: 'stack', width: 'full', height: 280 },
-      { name: 'stats', width: 'half', height: 280 },
-      { name: 'languages', width: 'half', height: 280 },
-      { name: 'streak', width: 'full', height: 400 },
-      { name: 'projects-header', width: 'full', height: 100 },
-      { name: 'project-0', width: 'half', height: 200 },
-      { name: 'project-1', width: 'half', height: 200 },
-      { name: 'project-2', width: 'half', height: 200 },
-      { name: 'project-3', width: 'half', height: 200 },
-      { name: 'links', width: 'full', height: 120 },
-      { name: 'footer', width: 'full', height: 120 }
-    ];
+<p align="center">
+<img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph (sample data): 1,115 contributions in the last 12 months. Current streak 8 days, longest streak 30 days (Jul 12 - Aug 10, 2026).">
+</p>
 
-    function getTheme() {
-      const saved = localStorage.getItem('preview-theme');
-      if (saved) return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+<p align="center">
+<img src="profile/cards/projects-light.svg" width="100%" alt="Projects">
+</p>
 
-    function setTheme(theme) {
-      localStorage.setItem('preview-theme', theme);
-      document.body.classList.toggle('dark-mode', theme === 'dark');
-      renderCards();
-    }
+<p align="center">
+<a href="https://github.com/sankil-sudrik/chess-ml-prediction"><img src="profile/cards/project-1-light.svg" width="49%" alt="chess-ml-prediction: EloSight: predicts the next move a human will play, and who wins the game. Python. PyTorch, CNN + GRU, Chess."></a>
+<a href="https://github.com/sankil-sudrik/NakliDawaCheck"><img src="profile/cards/project-2-light.svg" width="49%" alt="NakliDawaCheck: Photograph a medicine strip and get a 10-second check for signs of a fake. TypeScript. Next.js, AWS Bedrock, OCR."></a>
+</p>
 
-    function renderCards() {
-      const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-      const grid = document.getElementById('cardGrid');
-      grid.innerHTML = '';
+<p align="center">
+<a href="https://github.com/sankil-sudrik/sharesentry"><img src="profile/cards/project-3-light.svg" width="49%" alt="sharesentry: Finds sensitive information in a document and redacts it before you share it. Python. Streamlit, Nemotron, Privacy."></a>
+<a href="https://github.com/sankil-sudrik/Stencilla"><img src="profile/cards/project-4-light.svg" width="49%" alt="Stencilla: Android app with a digital closet and an outfit planner that knows the weather. Kotlin. Android, AI, Outfits."></a>
+</p>
 
-      let currentRow = null;
-      let currentWidth = null;
+<p align="center">
+<a href="https://sankil-sudrik.github.io/portfolio-3d/"><img src="profile/cards/link-1-light.svg" width="23%" alt="Portfolio"></a>
+<a href="https://github.com/sankil-sudrik"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/sankil-sudrik"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></a>
+</p>
 
-      cardOrder.forEach((card, index) => {
-        if (card.width !== currentWidth) {
-          currentRow = document.createElement('div');
-          currentRow.className = `card-row ${card.width}-width`;
-          grid.appendChild(currentRow);
-          currentWidth = card.width;
-        }
+<p align="center">
+<img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date.">
+</p>
+</article></section>
+<section class="dark"><h2>Dark</h2><article>
+<p align="center">
+<img src="profile/cards/header-dark.svg" width="100%" alt="SANKIL: AIML developer who builds ML tools and full-stack apps. Ahmedabad, India.">
+</p>
 
-        const cardDiv = document.createElement('div');
-        cardDiv.className = 'card';
-        cardDiv.innerHTML = `
-          <img src="profile/cards/${card.name}-${theme}.svg" alt="${card.name}" width="1280" height="${card.height}">
-          <div class="card-label">${card.name}-${theme}.svg</div>
-        `;
-        currentRow.appendChild(cardDiv);
-      });
-    }
+<p align="center">
+<img src="profile/cards/about-dark.svg" width="100%" alt="About me, as a git log. Building EloSight, a model that predicts human chess moves (today). Learning sequence models in PyTorch: CNN + GRU (this week). Shipped Nakli Dawa Check for AWS Winter Hacks 2026 (Dec 2026). Started CSE-AIML at VIT Bhopal (2025).">
+</p>
 
-    // Theme radio buttons
-    document.querySelectorAll('input[name="theme"]').forEach(radio => {
-      radio.addEventListener('change', (e) => {
-        if (e.target.value === 'auto') {
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.body.classList.toggle('dark-mode', prefersDark);
-        } else {
-          setTheme(e.target.value);
-        }
-        // Update checked state
-        document.querySelectorAll('input[name="theme"]').forEach(r => {
-          r.checked = r.value === e.target.value || (e.target.value === 'auto' && r.value === 'auto');
-        });
-      });
-    });
+<p align="center">
+<img src="profile/cards/stack-dark.svg" width="100%" alt="Stack: Python, PyTorch, scikit-learn, Pandas, NumPy, Streamlit, FastAPI, Flask, TypeScript, React, Next.js, Tailwind CSS, Kotlin, Supabase, AWS, Git.">
+</p>
 
-    // Auto theme listener
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      const autoRadio = document.querySelector('input[name="theme"][value="auto"]');
-      if (autoRadio.checked) {
-        document.body.classList.toggle('dark-mode', e.matches);
-        renderCards();
-      }
-    });
+<p align="center">
+<img src="profile/cards/stats-dark.svg" width="49%" alt="GitHub stats (sample data): 420 commits, 36 pull requests, 12 issues, 8 stars, 24 repos.">
+<img src="profile/cards/languages-dark.svg" width="49%" alt="Languages by code size (sample data): Python 46%, TypeScript 22%, JavaScript 14%, Kotlin 9%, HTML 6%, CSS 3%.">
+</p>
 
-    // Initial render
-    const initialTheme = getTheme();
-    document.body.classList.toggle('dark-mode', initialTheme === 'dark');
-    document.querySelector(`input[name="theme"][value="${initialTheme}"]`)?.checked = true;
-    renderCards();
-  </script>
+<p align="center">
+<img src="profile/cards/streak-dark.svg" width="100%" alt="Contribution graph (sample data): 1,115 contributions in the last 12 months. Current streak 8 days, longest streak 30 days (Jul 12 - Aug 10, 2026).">
+</p>
+
+<p align="center">
+<img src="profile/cards/projects-dark.svg" width="100%" alt="Projects">
+</p>
+
+<p align="center">
+<a href="https://github.com/sankil-sudrik/chess-ml-prediction"><img src="profile/cards/project-1-dark.svg" width="49%" alt="chess-ml-prediction: EloSight: predicts the next move a human will play, and who wins the game. Python. PyTorch, CNN + GRU, Chess."></a>
+<a href="https://github.com/sankil-sudrik/NakliDawaCheck"><img src="profile/cards/project-2-dark.svg" width="49%" alt="NakliDawaCheck: Photograph a medicine strip and get a 10-second check for signs of a fake. TypeScript. Next.js, AWS Bedrock, OCR."></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/sankil-sudrik/sharesentry"><img src="profile/cards/project-3-dark.svg" width="49%" alt="sharesentry: Finds sensitive information in a document and redacts it before you share it. Python. Streamlit, Nemotron, Privacy."></a>
+<a href="https://github.com/sankil-sudrik/Stencilla"><img src="profile/cards/project-4-dark.svg" width="49%" alt="Stencilla: Android app with a digital closet and an outfit planner that knows the weather. Kotlin. Android, AI, Outfits."></a>
+</p>
+
+<p align="center">
+<a href="https://sankil-sudrik.github.io/portfolio-3d/"><img src="profile/cards/link-1-dark.svg" width="23%" alt="Portfolio"></a>
+<a href="https://github.com/sankil-sudrik"><img src="profile/cards/link-2-dark.svg" width="23%" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/sankil-sudrik"><img src="profile/cards/link-3-dark.svg" width="23%" alt="LinkedIn"></a>
+</p>
+
+<p align="center">
+<img src="profile/cards/footer-dark.svg" width="100%" alt="git push origin main. Everything up-to-date.">
+</p>
+</article></section>
 </body>
 </html>

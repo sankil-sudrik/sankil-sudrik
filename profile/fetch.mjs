@@ -1,223 +1,102 @@
-import fs from 'fs';
-import path from 'path';
+// Reads public GitHub data into profile/data/github.json. Needs GITHUB_TOKEN.
+import fs from 'node:fs';
 
-const CONFIG_PATH = path.resolve('profile/config.json');
-const DATA_DIR = path.resolve('profile/data');
-const DATA_PATH = path.resolve(DATA_DIR, 'github.json');
+const here = new URL('./', import.meta.url);
+const config = JSON.parse(fs.readFileSync(new URL('config.json', here), 'utf8'));
+const token = process.env.GITHUB_TOKEN;
 
-const GRAPHQL_ENDPOINT = 'https://api.github.com/graphql';
+if (!token) {
+  console.log('No GITHUB_TOKEN set: nothing fetched. The cards use sample data unless profile/data/github.json exists.');
+  process.exit(0);
+}
 
-const QUERY = `
-  query($username: String!) {
-    user(login: $username) {
+async function gql(query, variables) {
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) throw new Error(`GitHub API ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const { data, errors } = await res.json();
+  if (errors) throw new Error(errors.map((e) => e.message).join('; '));
+  if (!data.user) throw new Error(`No GitHub user "${variables.login}"`);
+  return data.user;
+}
+
+const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
+const login = config.username;
+
+const user = await gql(
+  `query($login: String!) {
+    user(login: $login) {
+      followers { totalCount }
+      pullRequests { totalCount }
+      issues { totalCount }
       contributionsCollection {
+        contributionYears
         contributionCalendar {
           totalContributions
-          weeks {
-            contributionDays {
-              date
-              contributionCount
-              color
-            }
-          }
+          weeks { contributionDays { date contributionCount contributionLevel } }
         }
       }
-      repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: UPDATED_AT, direction: DESC}) {
-        nodes {
-          name
-          url
-          description
-          primaryLanguage {
-            name
-            color
-          }
-          languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-            edges {
-              size
-              node {
-                name
-                color
-              }
-            }
-          }
-          stargazerCount
-          forkCount
-          updatedAt
+    }
+  }`,
+  { login },
+);
+
+// Commits are counted per year by the API, so add the years up.
+const years = user.contributionsCollection.contributionYears;
+const perYear = years.length
+  ? await gql(
+      `query($login: String!) { user(login: $login) { ${years
+        .map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { totalCommitContributions }`)
+        .join(' ')} } }`,
+      { login },
+    )
+  : {};
+
+const repos = [];
+let repoCount = 0;
+for (let after = null, more = true; more; ) {
+  const { repositories } = await gql(
+    `query($login: String!, $after: String) {
+      user(login: $login) {
+        repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: {field: NAME, direction: ASC}) {
+          totalCount
+          pageInfo { hasNextPage endCursor }
+          nodes { name stargazerCount languages(first: 50) { edges { size node { name } } } }
         }
       }
-      pullRequests(first: 100, states: [OPEN, CLOSED, MERGED]) {
-        totalCount
-      }
-      issues(first: 100, states: [OPEN, CLOSED]) {
-        totalCount
-      }
-      followers {
-        totalCount
-      }
-      starredRepositories {
-        totalCount
-      }
-      commitComments(first: 100) {
-        totalCount
-      }
-      repositoriesContributedTo(first: 100, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
-        totalCount
-      }
-    }
-  }
-`;
-
-async function fetchGitHubData() {
-  const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf-8'));
-  const token = process.env.GITHUB_TOKEN;
-
-  if (!token) {
-    console.log('No GITHUB_TOKEN found. Skipping fetch. Using sample data.');
-    return null;
-  }
-
-  const response = await fetch(GRAPHQL_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'github-profile-cards'
-    },
-    body: JSON.stringify({
-      query: QUERY,
-      variables: { username: config.username }
-    })
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`GitHub API error: ${response.status} ${error}`);
-  }
-
-  const result = await response.json();
-
-  if (result.errors) {
-    throw new Error(`GraphQL errors: ${JSON.stringify(result.errors)}`);
-  }
-
-  return result.data.user;
+    }`,
+    { login, after },
+  );
+  repoCount = repositories.totalCount;
+  repos.push(...repositories.nodes);
+  more = repositories.pageInfo.hasNextPage;
+  after = repositories.pageInfo.endCursor;
 }
 
-function generateSampleData() {
-  return {
-    contributionsCollection: {
-      contributionCalendar: {
-        totalContributions: 1234,
-        weeks: Array.from({ length: 52 }, (_, w) => ({
-          contributionDays: Array.from({ length: 7 }, (_, d) => {
-            const date = new Date();
-            date.setDate(date.getDate() - (51 - w) * 7 - (6 - d));
-            return {
-              date: date.toISOString().split('T')[0],
-              contributionCount: Math.floor(Math.random() * 8),
-              color: '#ebedf0'
-            };
-          })
-        }))
-      }
-    },
-    repositories: {
-      nodes: [
-        {
-          name: 'cinematic-portfolio',
-          url: 'https://github.com/sankil-sudrik/cinematic-portfolio',
-          description: 'A cinematic portfolio site with scroll-triggered animations',
-          primaryLanguage: { name: 'TypeScript', color: '#3178c6' },
-          languages: {
-            edges: [
-              { size: 15000, node: { name: 'TypeScript', color: '#3178c6' } },
-              { size: 5000, node: { name: 'CSS', color: '#563d7c' } },
-              { size: 2000, node: { name: 'HTML', color: '#e34c26' } }
-            ]
-          },
-          stargazerCount: 42,
-          forkCount: 5,
-          updatedAt: '2024-12-15T10:00:00Z'
-        },
-        {
-          name: 'collab-editor',
-          url: 'https://github.com/sankil-sudrik/collab-editor',
-          description: 'Real-time collaborative code editor with operational transforms',
-          primaryLanguage: { name: 'Rust', color: '#dea584' },
-          languages: {
-            edges: [
-              { size: 20000, node: { name: 'Rust', color: '#dea584' } },
-              { size: 3000, node: { name: 'JavaScript', color: '#f1e05a' } }
-            ]
-          },
-          stargazerCount: 28,
-          forkCount: 3,
-          updatedAt: '2024-11-20T10:00:00Z'
-        },
-        {
-          name: 'github-profile-cards',
-          url: 'https://github.com/sankil-sudrik/github-profile-cards',
-          description: 'Animated SVG cards for GitHub profile README',
-          primaryLanguage: { name: 'JavaScript', color: '#f1e05a' },
-          languages: {
-            edges: [
-              { size: 10000, node: { name: 'JavaScript', color: '#f1e05a' } },
-              { size: 2000, node: { name: 'CSS', color: '#563d7c' } }
-            ]
-          },
-          stargazerCount: 15,
-          forkCount: 2,
-          updatedAt: '2024-12-10T10:00:00Z'
-        },
-        {
-          name: 'shader-playground',
-          url: 'https://github.com/sankil-sudrik/shader-playground',
-          description: 'Interactive WebGL shader playground with live preview',
-          primaryLanguage: { name: 'TypeScript', color: '#3178c6' },
-          languages: {
-            edges: [
-              { size: 12000, node: { name: 'TypeScript', color: '#3178c6' } },
-              { size: 4000, node: { name: 'GLSL', color: '#333333' } },
-              { size: 1500, node: { name: 'HTML', color: '#e34c26' } }
-            ]
-          },
-          stargazerCount: 35,
-          forkCount: 4,
-          updatedAt: '2024-10-15T10:00:00Z'
-        }
-      ]
-    },
-    pullRequests: { totalCount: 156 },
-    issues: { totalCount: 89 },
-    followers: { totalCount: 123 },
-    starredRepositories: { totalCount: 456 },
-    commitComments: { totalCount: 234 },
-    repositoriesContributedTo: { totalCount: 23 }
-  };
+const languages = {};
+for (const repo of repos) {
+  if (config.ignoreRepos?.includes(repo.name)) continue;
+  for (const { size, node } of repo.languages.edges) languages[node.name] = (languages[node.name] ?? 0) + size;
 }
 
-async function main() {
-  try {
-    let data = await fetchGitHubData();
+const calendar = user.contributionsCollection.contributionCalendar;
+const out = {
+  commits: Object.values(perYear).reduce((sum, y) => sum + y.totalCommitContributions, 0),
+  pullRequests: user.pullRequests.totalCount,
+  issues: user.issues.totalCount,
+  stars: repos.reduce((sum, r) => sum + r.stargazerCount, 0),
+  repos: repoCount,
+  followers: user.followers.totalCount,
+  languages,
+  totalContributions: calendar.totalContributions,
+  days: calendar.weeks
+    .flatMap((w) => w.contributionDays)
+    .map((d) => ({ date: d.date, count: d.contributionCount, level: LEVELS.indexOf(d.contributionLevel) })),
+};
 
-    const isSample = !data;
-    if (!data) {
-      data = generateSampleData();
-      data._sample = true;
-    } else {
-      data._sample = false;
-    }
-
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-
-    fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
-    console.log(`Data saved to ${DATA_PATH}${isSample ? ' (sample data)' : ''}`);
-  } catch (error) {
-    console.error('Fetch failed:', error.message);
-    process.exit(1);
-  }
-}
-
-main();
+fs.mkdirSync(new URL('data/', here), { recursive: true });
+fs.writeFileSync(new URL('data/github.json', here), JSON.stringify(out, null, 2));
+console.log(`Saved profile/data/github.json: ${out.commits} commits, ${out.repos} repos, ${out.days.length} days.`);

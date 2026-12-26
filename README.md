@@ -1,73 +1,44 @@
-# SANKIL
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="SANKIL: AIML developer who builds ML tools and full-stack apps. Ahmedabad, India."></picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
-  <img src="profile/cards/header-light.svg" alt="header" width="100%" height="420">
-</picture>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, as a git log. Building EloSight, a model that predicts human chess moves (today). Learning sequence models in PyTorch: CNN + GRU (this week). Shipped Nakli Dawa Check for AWS Winter Hacks 2026 (Dec 2026). Started CSE-AIML at VIT Bhopal (2025)."></picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <img src="profile/cards/about-light.svg" alt="about" width="100%" height="520">
-</picture>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, PyTorch, scikit-learn, Pandas, NumPy, Streamlit, FastAPI, Flask, TypeScript, React, Next.js, Tailwind CSS, Kotlin, Supabase, AWS, Git."></picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
-  <img src="profile/cards/stack-light.svg" alt="stack" width="100%" height="280">
-</picture>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): 420 commits, 36 pull requests, 12 issues, 8 stars, 24 repos."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size (sample data): Python 46%, TypeScript 22%, JavaScript 14%, Kotlin 9%, HTML 6%, CSS 3%."></picture>
+</p>
 
-<div style="display: flex; justify-content: space-between;">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
-  <img src="profile/cards/stats-light.svg" alt="stats" width="49%" height="320">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <img src="profile/cards/languages-light.svg" alt="languages" width="49%" height="500">
-</picture>
-</div>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph (sample data): 1,115 contributions in the last 12 months. Current streak 8 days, longest streak 30 days (Jul 12 - Aug 10, 2026)."></picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
-  <img src="profile/cards/streak-light.svg" alt="streak" width="100%" height="500">
-</picture>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-header-dark.svg">
-  <img src="profile/cards/projects-header-light.svg" alt="projects header" width="100%" height="140">
-</picture>
+<p align="center">
+<a href="https://github.com/sankil-sudrik/chess-ml-prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="chess-ml-prediction: EloSight: predicts the next move a human will play, and who wins the game. Python. PyTorch, CNN + GRU, Chess."></picture></a>
+<a href="https://github.com/sankil-sudrik/NakliDawaCheck"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="NakliDawaCheck: Photograph a medicine strip and get a 10-second check for signs of a fake. TypeScript. Next.js, AWS Bedrock, OCR."></picture></a>
+</p>
 
-<div style="display: flex; justify-content: space-between;">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
-  <img src="profile/cards/project-0-light.svg" alt="project 0" width="49%" height="380">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
-  <img src="profile/cards/project-1-light.svg" alt="project 1" width="49%" height="380">
-</picture>
-</div>
+<p align="center">
+<a href="https://github.com/sankil-sudrik/sharesentry"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="sharesentry: Finds sensitive information in a document and redacts it before you share it. Python. Streamlit, Nemotron, Privacy."></picture></a>
+<a href="https://github.com/sankil-sudrik/Stencilla"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Stencilla: Android app with a digital closet and an outfit planner that knows the weather. Kotlin. Android, AI, Outfits."></picture></a>
+</p>
 
-<div style="display: flex; justify-content: space-between;">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
-  <img src="profile/cards/project-2-light.svg" alt="project 2" width="49%" height="380">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <img src="profile/cards/project-3-light.svg" alt="project 3" width="49%" height="380">
-</picture>
-</div>
+<p align="center">
+<a href="https://sankil-sudrik.github.io/portfolio-3d/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="Portfolio"></picture></a>
+<a href="https://github.com/sankil-sudrik"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://www.linkedin.com/in/sankil-sudrik"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/links-dark.svg">
-  <img src="profile/cards/links-light.svg" alt="links" width="100%" height="120">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
-  <img src="profile/cards/footer-light.svg" alt="footer" width="100%" height="160">
-</picture>
-
----
-
-*Generated with [github-profile-cards](https://github.com/sankil-sudrik/github-profile-cards)*
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date."></picture>
+</p>

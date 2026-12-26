@@ -1,67 +1,82 @@
 {
   "username": "sankil-sudrik",
   "shortName": "SANKIL",
-  "role": "Full stack developer who builds cinematic portfolio sites",
-  "location": "Mumbai, India",
+  "role": "AIML developer who builds ML tools and full-stack apps",
+  "location": "Ahmedabad, India",
+  "photo": "photo.png",
   "about": [
-    "Building animated SVG profile cards with GitHub-style squares",
-    "Learning WebGL shaders for interactive visualizations",
-    "Shipped a real-time collaborative code editor",
-    "Started coding journey in 2024"
+    { "message": "Building EloSight, a model that predicts human chess moves", "date": "today" },
+    { "message": "Learning sequence models in PyTorch: CNN + GRU", "date": "this week" },
+    { "message": "Shipped Nakli Dawa Check for AWS Winter Hacks 2026", "date": "Dec 2026" },
+    { "message": "Started CSE-AIML at VIT Bhopal", "date": "2025" }
   ],
   "stack": [
-    "javascript",
-    "typescript",
-    "nodejs",
-    "react",
-    "vue",
-    "tailwindcss",
-    "postgresql",
-    "docker",
-    "git",
-    "github-actions",
-    "webpack",
-    "vite",
-    "jest",
-    "playwright",
-    "prisma",
-    "graphql"
+    { "name": "Python", "icon": "python" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "scikit-learn", "icon": "scikitlearn" },
+    { "name": "Pandas", "icon": "pandas" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "Streamlit", "icon": "streamlit" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Flask", "icon": "flask" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "AWS", "icon": "cloud" },
+    { "name": "Git", "icon": "git" }
   ],
   "projects": [
     {
-      "name": "cinematic-portfolio",
-      "link": "https://github.com/sankil-sudrik/cinematic-portfolio",
-      "description": "A cinematic portfolio site with scroll-triggered animations and WebGL backgrounds",
+      "name": "chess-ml-prediction",
+      "art": "knight",
+      "link": "https://github.com/sankil-sudrik/chess-ml-prediction",
+      "description": "EloSight: predicts the next move a human will play, and who wins the game.",
+      "language": "Python",
+      "tags": ["PyTorch", "CNN + GRU", "Chess"]
+    },
+    {
+      "name": "NakliDawaCheck",
+      "art": "pills",
+      "link": "https://github.com/sankil-sudrik/NakliDawaCheck",
+      "description": "Photograph a medicine strip and get a 10-second check for signs of a fake.",
       "language": "TypeScript",
-      "tags": ["WebGL", "Animation", "Portfolio"]
+      "tags": ["Next.js", "AWS Bedrock", "OCR"]
     },
     {
-      "name": "collab-editor",
-      "link": "https://github.com/sankil-sudrik/collab-editor",
-      "description": "Real-time collaborative code editor with operational transforms",
-      "language": "Rust",
-      "tags": ["Real-time", "CRDT", "Editor"]
+      "name": "sharesentry",
+      "art": "document",
+      "link": "https://github.com/sankil-sudrik/sharesentry",
+      "description": "Finds sensitive information in a document and redacts it before you share it.",
+      "language": "Python",
+      "tags": ["Streamlit", "Nemotron", "Privacy"]
     },
     {
-      "name": "github-profile-cards",
-      "link": "https://github.com/sankil-sudrik/github-profile-cards",
-      "description": "Animated SVG cards for GitHub profile README built with squares",
-      "language": "JavaScript",
-      "tags": ["SVG", "Animation", "Profile"]
-    },
-    {
-      "name": "shader-playground",
-      "link": "https://github.com/sankil-sudrik/shader-playground",
-      "description": "Interactive WebGL shader playground with live preview and sharing",
-      "language": "TypeScript",
-      "tags": ["WebGL", "Shaders", "Playground"]
+      "name": "Stencilla",
+      "art": "shirt",
+      "link": "https://github.com/sankil-sudrik/Stencilla",
+      "description": "Android app with a digital closet and an outfit planner that knows the weather.",
+      "language": "Kotlin",
+      "tags": ["Android", "AI", "Outfits"]
     }
   ],
-  "links": {
-    "instagram": "https://instagram.com/sankil_sudrik",
-    "github": "https://github.com/sankil-sudrik",
-    "linkedin": "https://linkedin.com/in/sankil-sudrik",
-    "email": "mailto:sankil@example.com"
-  },
-  "photoPath": "profile/photo.jpg"
+  "links": [
+    { "label": "Portfolio", "url": "https://sankil-sudrik.github.io/portfolio-3d/", "icon": "globe" },
+    { "label": "GitHub", "url": "https://github.com/sankil-sudrik", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/sankil-sudrik", "icon": "linkedin" },
+    { "label": "Email", "url": "", "icon": "mail" }
+  ],
+  "ignoreRepos": [],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
 }

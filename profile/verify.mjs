@@ -1,202 +1,33 @@
-import fs from 'fs';
-import path from 'path';
+// Checks every card: well-formed, self-contained, animated with a still fallback. Also checks README.md.
+import fs from 'node:fs';
+import sharp from 'sharp';
 
-const CARDS_DIR = path.resolve('profile/cards');
+const cards = new URL('./cards/', import.meta.url);
+const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+const files = fs.readdirSync(cards).filter((f) => f.endsWith('.svg'));
+const problems = [];
+const bad = (file, why) => problems.push(`${file}: ${why}`);
 
-const CARD_WIDTH_FULL = 1280;
-const CARD_WIDTH_HALF = 630;
-const CARD_HEIGHT_HEADER = 420;
-const CARD_HEIGHT_ABOUT = 520;
-const CARD_HEIGHT_STACK = 280;
-const CARD_HEIGHT_STATS = 320;
-const CARD_HEIGHT_LANGS = 500;
-const CARD_HEIGHT_STREAK = 500;
-const CARD_HEIGHT_PROJECT = 380;
-const CARD_HEIGHT_LINKS = 120;
-const CARD_HEIGHT_FOOTER = 160;
+await Promise.all(files.map(async (file) => {
+  const svg = fs.readFileSync(new URL(file, cards), 'utf8');
+  // librsvg parses strict XML, so malformed markup throws here.
+  try {
+    const { width, height } = await sharp(Buffer.from(svg)).metadata();
+    const [, w, h] = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/) ?? [];
+    if (+w !== width || +h !== height) bad(file, 'size mismatch');
+    await sharp(Buffer.from(svg)).resize(64).png().toBuffer();
+  } catch (e) { bad(file, e.message); }
+  if (/<script|<foreignObject|\son\w+=|:hover/i.test(svg)) bad(file, 'script or hover');
+  if (/(href|src)="(?!#)|url\((?!#|data:)|@import/i.test(svg)) bad(file, 'outside reference');
+  if (/NaN|undefined|Infinity/.test(svg.replace(/base64,[^)]*/g, ''))) bad(file, 'broken value');
+  if (!svg.includes('@media (prefers-reduced-motion:no-preference)')) bad(file, 'no reduced-motion guard');
+  const defined = new Set([...svg.matchAll(/@keyframes (\w+)/g)].map((m) => m[1]));
+  for (const [, k] of svg.matchAll(/animation:(\w+)/g)) if (!defined.has(k)) bad(file, `missing keyframes ${k}`);
+  if (!readme.includes(`profile/cards/${file}`)) bad(file, 'not used in README.md');
+}));
+for (const [, f] of readme.matchAll(/profile\/cards\/([\w-]+\.svg)/g)) if (!files.includes(f)) bad('README.md', `missing ${f}`);
+for (const [img] of readme.matchAll(/<img [^>]*>/g)) if (!/alt="[^"]+"/.test(img)) bad('README.md', 'image without alt text');
 
-const SQUARE_SIZE = 10;
-
-const PIXEL_FONT = {
-  charWidth: 5,
-  charHeight: 7,
-  spacing: 1
-};
-
-function estimateTextWidth(text, size) {
-  const chars = text.length;
-  return chars * size * PIXEL_FONT.charWidth + Math.max(0, chars - 1) * size * PIXEL_FONT.spacing;
-}
-
-function estimateTextHeight(size, lines = 1) {
-  return lines * size * PIXEL_FONT.charHeight + Math.max(0, lines - 1) * size * PIXEL_FONT.spacing;
-}
-
-function parseTextBlocks(svgContent) {
-  const blocks = [];
-  const lines = svgContent.split('\n');
-
-  let currentBlock = null;
-
-  for (const line of lines) {
-    const match = line.match(/<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)" fill="[^"]+" class="text-square"/);
-    if (match) {
-      const x = parseFloat(match[1]);
-      const y = parseFloat(match[2]);
-      const size = parseFloat(match[3]); // square size = font size
-
-      if (!currentBlock) {
-        currentBlock = { x, y, size, squares: [], minX: x, maxX: x + size, minY: y, maxY: y + size };
-      }
-
-      currentBlock.squares.push({ x, y, size });
-      currentBlock.minX = Math.min(currentBlock.minX, x);
-      currentBlock.maxX = Math.max(currentBlock.maxX, x + size);
-      currentBlock.minY = Math.min(currentBlock.minY, y);
-      currentBlock.maxY = Math.max(currentBlock.maxY, y + size);
-    } else if (currentBlock) {
-      // End of text block (hit a non-text-square element)
-      currentBlock.width = currentBlock.maxX - currentBlock.minX;
-      currentBlock.height = currentBlock.maxY - currentBlock.minY;
-      blocks.push(currentBlock);
-      currentBlock = null;
-    }
-  }
-
-  if (currentBlock) {
-    currentBlock.width = currentBlock.maxX - currentBlock.minX;
-    currentBlock.height = currentBlock.maxY - currentBlock.minY;
-    blocks.push(currentBlock);
-  }
-
-  // Merge adjacent blocks on the same line (same y, small x gap)
-  const merged = [];
-  for (const block of blocks) {
-    let mergedBlock = block;
-    for (const existing of merged) {
-      const sameLine = Math.abs(existing.minY - block.minY) < block.size * 2;
-      const closeX = block.minX - existing.maxX < block.size * 3;
-      if (sameLine && closeX) {
-        existing.maxX = Math.max(existing.maxX, block.maxX);
-        existing.maxY = Math.max(existing.maxY, block.maxY);
-        existing.width = existing.maxX - existing.minX;
-        existing.height = existing.maxY - existing.minY;
-        mergedBlock = null;
-        break;
-      }
-    }
-    if (mergedBlock) {
-      merged.push(mergedBlock);
-    }
-  }
-
-  return merged;
-}
-
-function checkCard(cardName, svgContent, width, height) {
-  const issues = [];
-
-  const viewBoxMatch = svgContent.match(/viewBox="0 0 (\d+) (\d+)"/);
-  const vbWidth = viewBoxMatch ? parseInt(viewBoxMatch[1]) : width;
-  const vbHeight = viewBoxMatch ? parseInt(viewBoxMatch[2]) : height;
-
-  const textBlocks = parseTextBlocks(svgContent);
-
-  for (const block of textBlocks) {
-    if (block.minX < 0) {
-      issues.push({ card: cardName, type: 'overflow-left', block, detail: `minX=${block.minX} < 0` });
-    }
-    if (block.maxX > vbWidth) {
-      issues.push({ card: cardName, type: 'overflow-right', block, detail: `maxX=${block.maxX} > ${vbWidth}` });
-    }
-    if (block.minY < 0) {
-      issues.push({ card: cardName, type: 'overflow-top', block, detail: `minY=${block.minY} < 0` });
-    }
-    if (block.maxY > vbHeight) {
-      issues.push({ card: cardName, type: 'overflow-bottom', block, detail: `maxY=${block.maxY} > ${vbHeight}` });
-    }
-  }
-
-  // Check block-to-block overlaps (only different text blocks)
-  for (let i = 0; i < textBlocks.length; i++) {
-    for (let j = i + 1; j < textBlocks.length; j++) {
-      const a = textBlocks[i];
-      const b = textBlocks[j];
-
-      // Skip if they're on very different y positions (different lines)
-      const lineHeight = a.size * PIXEL_FONT.charHeight * 1.4;
-      if (Math.abs(a.minY - b.minY) > lineHeight * 1.5) continue;
-
-      const overlapX = !(a.maxX <= b.minX || b.maxX <= a.minX);
-      const overlapY = !(a.maxY <= b.minY || b.maxY <= a.minY);
-      if (overlapX && overlapY) {
-        issues.push({
-          card: cardName,
-          type: 'text-overlap',
-          blocks: [a, b],
-          detail: `Text blocks at y≈${a.minY} and y≈${b.minY} overlap horizontally`
-        });
-      }
-    }
-  }
-
-  return { cardName, width: vbWidth, height: vbHeight, blockCount: textBlocks.length, issues };
-}
-
-function main() {
-  const cards = [
-    { name: 'header-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_HEADER },
-    { name: 'header-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_HEADER },
-    { name: 'about-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_ABOUT },
-    { name: 'about-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_ABOUT },
-    { name: 'stack-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_STACK },
-    { name: 'stack-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_STACK },
-    { name: 'stats-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_STATS },
-    { name: 'stats-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_STATS },
-    { name: 'languages-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_LANGS },
-    { name: 'languages-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_LANGS },
-    { name: 'streak-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_STREAK },
-    { name: 'streak-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_STREAK },
-    { name: 'projects-header-light', width: CARD_WIDTH_FULL, height: 140 },
-    { name: 'projects-header-dark', width: CARD_WIDTH_FULL, height: 140 },
-    { name: 'project-0-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-0-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-1-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-1-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-2-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-2-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-3-light', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'project-3-dark', width: CARD_WIDTH_HALF, height: CARD_HEIGHT_PROJECT },
-    { name: 'links-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_LINKS },
-    { name: 'links-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_LINKS },
-    { name: 'footer-light', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_FOOTER },
-    { name: 'footer-dark', width: CARD_WIDTH_FULL, height: CARD_HEIGHT_FOOTER },
-  ];
-
-  let totalIssues = 0;
-
-  for (const card of cards) {
-    const filePath = path.join(CARDS_DIR, `${card.name}.svg`);
-    if (!fs.existsSync(filePath)) {
-      console.log(`MISSING: ${card.name}`);
-      continue;
-    }
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const result = checkCard(card.name, content, card.width, card.height);
-
-    if (result.issues.length > 0) {
-      console.log(`\n${card.name}: ${result.issues.length} issues`);
-      for (const issue of result.issues) {
-        console.log(`  [${issue.type}] ${issue.detail}`);
-        totalIssues++;
-      }
-    } else {
-      console.log(`${card.name}: OK (${result.blockCount} text blocks)`);
-    }
-  }
-
-  console.log(`\n=== Total issues: ${totalIssues} ===`);
-  process.exit(totalIssues > 0 ? 1 : 0);
-}
-
-main();
+if (!files.length) bad('cards', 'none found');
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+console.log(`${files.length} cards OK.`);
